@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Evaluation data & runtime outputs
+data/
+runs/
+results/
+outputs/
+workspaces/
+*.mp4
+*.tar.gz
+
+# Secrets & environment
+.env
+.env.*
+*.key
+
+# Editor / OS
+.DS_Store
+*.swp
+*~
+.vscode/
+.idea/

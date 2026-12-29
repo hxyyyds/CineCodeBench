@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "description": "Controlled taxonomy for CineCodeBench across camera motion and shot dynamics (Cam), shot transitions (Cut), visual effects (VFX), visual styles (12), and application scenarios (10).",
+  "families": [
+    {
+      "id": "F1",
+      "name": "Framing",
+      "scope": "Static single-frame state: where the camera shoots from, what is captured, and how the subject appears in the frame",
+      "subtypes": [
+        {
+          "id": "shot_size",
+          "name": "Shot Size",
+          "note": "Wide (long) shot, full shot, medium shot, medium close-up, close-up"
+        },
+        {
+          "id": "camera_angle",
+          "name": "Camera Height & Pitch Angle",
+          "note": "Low-angle (shooting upward), high-angle (shooting downward), eye-level"
+        },
+        {
+          "id": "dutch_angle",
+          "name": "Dutch Angle",
+          "note": "Canted (Dutch) angle with a tilted horizon line"
+        },
+        {
+          "id": "composition",
+          "name": "Composition",
+          "note": "Subject placement and frame coverage, negative space, symmetry, leading lines"
+        },
+        {
+          "id": "subject_visibility",
+          "name": "Subject Presentation",
+          "note": "Which components and details must remain complete or clearly visible, and their facing/orientation"
+        },
+        {
+          "id": "frame_content",
+          "name": "Frame Content Constraints",
+          "note": "What must or must not appear in the frame (e.g., no text, no human figures)"
+        },
+        {
+          "id": "aspect_ratio",
+          "name": "Aspect Ratio",
+          "note": "Landscape or portrait orientation and frame aspect ratio"
+        }
+      ],
+      "dimension": "Cam"
+    },
+    {
+      "id": "F2",
+      "name": "Camera Movement",
+      "scope": "How the camera changes over time",
+      "subtypes": [
+        {
+          "id": "push_pull",
+          "name": "Push-In / Pull-Out",
+          "note": "Dollying forward or backward along the line of sight; uniform scaling up or down of the subject or entire frame in 2D imagery is classified here by visual effect"
+        },
+        {
+          "id": "truck",
+          "name": "Truck (Lateral Track)",
+          "note": "Horizontal left-or-right camera translation; multi-plane parallax in 2D imagery where foreground, midground, and background layers translate at different speeds is also classified here"
+        },
+        {
+          "id": "pedestal",
+          "name": "Pedestal",
+          "note": "Vertical upward or downward camera translation"
+        },
+        {
+          "id": "pan",
+          "name": "Pan",
+          "note": "Horizontal rotation of the camera in place"
+        },
+        {
+          "id": "tilt",
+          "name": "Tilt",
+          "note": "Vertical upward or downward rotation of the camera in place"
+        },
+        {
+          "id": "roll",
+          "name": "Roll",
+          "note": "Rotation around the optical axis (line of sight)"
+        },
+        {
+          "id": "zoom",
+          "name": "Zoom",
+          "note": "Focal-length change with a stationary camera position"
+        },
+        {
+          "id": "focus_pull",
+          "name": "Focus Pull (Rack Focus)",
+          "note": "Shifting focus from one depth plane to another"
+        },
+        {
+          "id": "orbit",
+          "name": "Orbit / Arc",
+          "note": "Circular or curved arc movement around the subject"
+        },
+        {
+          "id": "follow",
+          "name": "Follow (Tracking) Shot",
+          "note": "Camera following a moving subject"
+        },
+        {
+          "id": "compound",
+          "name": "Compound Camera Movement",
+          "note": "Two or more camera movements occurring simultaneously (e.g., orbiting while pedestaling upward, or a dolly zoom / Vertigo effect)"
+        }
+      ],
+      "dimension": "Cam"
+    },
+    {
+      "id": "F3",
+      "name": "Motion Quality",
+      "scope": "How the movement unfolds qualitatively",
+      "subtypes": [
+        {
+          "id": "speed_curve",
+          "name": "Speed Curve",
+          "note": "Ease-in-out, constant velocity (linear), acceleration, deceleration"
+        },
+        {
+          "id": "start_stop",
+          "name": "Start, Stop & Hold",
+          "note": "Opening hold (lead-in), ending hold (settle), mid-shot pause"
+        },
+        {
+          "id": "stability",
+          "name": "Stability",
+          "note": "Gimbal-like smoothness versus handheld feel"
+        },
+        {
+          "id": "rhythm",
+          "name": "Rhythm",
+          "note": "Pacing (fast vs. slow) and cadence (tight vs. relaxed)"
+        }
+      ],
+      "dimension": "Cam"
+    },
+    {
+      "id": "F4",
+      "name": "Temporal Manipulation",
+      "scope": "Shot timing: duration of the shot and temporal compression or dilation within the shot",
+      "subtypes": [
+        {
+          "id": "shot_duration",
+          "name": "Shot Duration",
+          "note": "Duration of the shot from its start to the next cut junction; used only for the \"Duration:\" block of [Shot k] in multi-shot packs"
+        },
+        {
+          "id": "slow_motion",
+          "name": "Slow Motion"
+        },
+        {
+          "id": "speed_up",
+          "name": "Speed-Up (Fast Motion)"
+        },
+        {
+          "id": "freeze",
+          "name": "Freeze Frame"
+        },
+        {
+          "id": "reverse",
+          "name": "Reverse Playback"
+        },
+        {
+          "id": "speed_ramp",
+          "name": "Speed Ramp",
+          "note": "Variable playback speed within a single shot"
+        }
+      ],
+      "dimension": "Cam"
+    },
+    {
+      "id": "F5",
+      "name": "Lighting & Color",
+      "scope": "Tonal key and color palette",
+      "subtypes": [
+        {
+          "id": "light_direction",
+          "name": "Light Direction",
+          "note": "Front lighting, side lighting, backlighting, rim lighting"
+        },
+        {
+          "id": "light_quality",
+          "name": "Light Quality",
+          "note": "Hard light, soft light"
+        },
+        {
+          "id": "color_temperature",
+          "name": "Color Temperature",
+          "note": "Warm versus cool color cast"
+        },
+        {
+          "id": "tone_contrast",
+          "name": "Tonal Key & Contrast",
+          "note": "Low-key, high-key, luminance contrast, and subject-to-background brightness relationship"
+        }
+      ],
+      "dimension": "Cam"
+    },
+    {
+      "id": "F6",
+      "name": "In-Frame Blocking & Action Interaction",
+      "scope": "How on-screen subjects, limbs/parts, environmental scenery, and text move and interact (not camera movement)",
+      "subtypes": [
+        {
+          "id": "pose_articulation",
+          "name": "Limb & Component Articulation",
+          "note": "Alternating gait flexion/extension of human or creature limbs, torso pitching and turning, head turns and facial expression changes, wing opening/closing and flapping, multi-part mechanical or product disassembly/deployment and gear meshing, and flexible body undulation/deformation (specifically checks relative motion among internal sub-parts; translating or scaling a whole rigid flat cutout fails)"
+        },
+        {
+          "id": "subject_motion",
+          "name": "Subject Spatial Trajectory",
+          "note": "Subject's travel path in 3D or 2D space, running/jumping parabolic arcs, spinning/tumbling, and frame entry/exit trajectories"
+        },
+        {
+          "id": "physical_interaction",
+          "name": "Multi-Subject Interaction & Physical Feedback",
+          "note": "Weapon parrying and clashing between characters or objects, grasping and climbing, collision rebound, impact hitstop and knockback recoil, taut rope/line pulling and deformation, stepping/wading that kicks up solid debris, and depth-ordered occlusion/interweaving with foreground, midground, and background occluders"
+        },
+        {
+          "id": "secondary_motion",
+          "name": "Secondary Follow-Through & Living Micro-Motion",
+          "note": "Inertial lagging sway of the subject's own garments, cape, long hair, or ribbons driven by primary motion, as well as living micro-motions such as chest/abdomen breathing rise and fall during static standing, sitting, or sleeping intervals"
+        },
+        {
+          "id": "element_motion",
+          "name": "Environmental Background & Supporting-Group Motion",
+          "note": "Continuous parallel motion of tangible environmental elements or supporting groups with no direct interaction with the protagonist (e.g., drifting background clouds, curved water ripples or rolling ocean waves, wind-swaying grass and trees, fluttering background butterflies, birds/fish/traffic flows, or scattered objects falling or swirling around)"
+        },
+        {
+          "id": "content_change",
+          "name": "Graphic Evolution & UI State Switching",
+          "note": "Geometric shape or curve growth and morphing, color wash spreading, screen and UI state opening/closing/switching, and appearance or replacement of regular on-screen text or burned-in narration/dialogue subtitles (specify placement, styling, verbatim text, and order of appearance)"
+        },
+        {
+          "id": "text_sync",
+          "name": "Text/Value Synchronization with On-Screen Events",
+          "note": "On-screen titles, callouts, numeric counters, or step-by-step equation derivations that appear, increment, follow moving objects, or disappear in sync with specific on-screen events (text shattering into particles, glowing, or leaving trails belongs in VFX)"
+        }
+      ],
+      "dimension": "Cam"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "cut",
+      "name": "Hard Cut",
+      "looks": "One frame belongs entirely to the outgoing shot and the immediately following frame belongs entirely to the incoming shot, with no transitional frames in between",
+      "vs": "",
+      "must_specify": "None (a match relationship may optionally be added)"
+    },
+    {
+      "id": "dissolve",
+      "name": "Cross-Dissolve",
+      "looks": "Across several transitional frames, the outgoing and incoming images overlap semitransparently",
+      "vs": "Dip to Black / White / Solid Color: whether a full-frame pure black or pure white frame occurs mid-transition; Pixelate Dissolve: whether the entire frame blends semitransparently versus replacing block-by-block or point-by-point",
+      "must_specify": "Transition speed (brief, ~0.5 s, or extended)"
+    },
+    {
+      "id": "dip",
+      "name": "Dip to Black / White / Solid Color",
+      "looks": "The frame first becomes a full-frame solid color (black, white, or another single color) before revealing the next shot. The solid color may fade in uniformly, flash briefly, or expand from a point to fill the frame (flash-to-white and solid-color flood both belong here). In prompts, write \"dip to black\" or \"dip to white\" directly for black/white, and write \"dip to solid color\" with the color named for other hues",
+      "vs": "Cross-Dissolve: see above",
+      "must_specify": "Which color; how it spreads (uniform fade-in, brief flash, or expanding from a point); whether it flashes briefly or holds momentarily"
+    },
+    {
+      "id": "wipe",
+      "name": "Wipe",
+      "looks": "A boundary sweeps across or opens/closes across the frame, with the outgoing image on one side and the incoming image on the other, while neither image itself translates. The boundary may be a straight line, circle, radial wedge, or a matte shaped like a glyph or an on-screen contour",
+      "vs": "Push: whether the outgoing image translates out as a whole; Occlusion Wipe: whether an on-screen object fills the lens and moves away versus a boundary uncovering the new image; Slice: whether the image is split into multiple strips moving independently",
+      "must_specify": "Boundary shape (straight line, circle, radial sweep) and direction (e.g., left to right, center outward)"
+    },
+    {
+      "id": "push",
+      "name": "Push",
+      "looks": "Both the incoming and outgoing images translate together as whole frames, with the incoming image pushing the outgoing image off screen",
+      "vs": "Wipe: see above",
+      "must_specify": "Push direction"
+    },
+    {
+      "id": "flip",
+      "name": "Flip",
+      "looks": "The entire frame or subject rotates away around an axis like a card or cube face, revealing the next shot on the reverse side; the background may remain static; mid-rotation, the outgoing frame or subject foreshortens into a thin edge",
+      "vs": "Push: a push translates two frames laterally with no axial rotation or edge foreshortening; Match on Action: a subject merely turning around within a shot is not a flip—the outgoing frame or subject must rotate away while a new one rotates in from the opposite side",
+      "must_specify": "Whether the entire frame or only the subject flips; rotation axis and rotation direction"
+    },
+    {
+      "id": "occlusion",
+      "name": "Occlusion Wipe",
+      "looks": "An on-screen object or foreground element fills the lens completely and uncovers the next shot as it clears (using particles, smoke, etc. to blanket the frame for a transition also belongs here and is not counted separately as VFX)",
+      "vs": "Wipe: see above",
+      "must_specify": "What the occluding element is; which side it enters from"
+    },
+    {
+      "id": "zoom_through",
+      "name": "Zoom-Through",
+      "looks": "The camera pushes through an on-screen element, or an element scales up to fill the entire frame, leading into the next shot",
+      "vs": "Whip Pan: driven by scale/magnification versus rapid lateral motion",
+      "must_specify": "Which element is passed through or scaled up"
+    },
+    {
+      "id": "whip",
+      "name": "Whip Pan",
+      "looks": "Rapid lateral motion produces streaked directional motion blur, during which the cut swaps to the next shot",
+      "vs": "Zoom-Through: see above",
+      "must_specify": "Whip direction"
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch",
+      "looks": "Frame misalignment, chromatic aberration, and tearing occur before revealing the next shot",
+      "vs": "VFX Hologram & Scanline: occurring between shots belongs here, whereas occurring within a shot belongs in VFX; Pixelate Dissolve: whether misalignment, chromatic aberration, and tearing are present",
+      "must_specify": "None"
+    },
+    {
+      "id": "slice",
+      "name": "Slice",
+      "looks": "The frame is cut into multiple strips (horizontal, vertical, or diagonal) that slide or flip away at staggered times to reveal the next shot",
+      "vs": "Push: the entire frame translates as one piece; Wipe: neither image moves; Flip: the entire frame or subject rotates around an axis as a single unit",
+      "must_specify": "Strip orientation; travel direction of the strips"
+    },
+    {
+      "id": "pixelate",
+      "name": "Pixelate Dissolve",
+      "looks": "The outgoing image breaks into pixel blocks or noise grains and is replaced block-by-block or point-by-point by the incoming image; alternatively, it coarsens into large pixel blocks before resolving into the sharp incoming image",
+      "vs": "Cross-Dissolve: full-frame semitransparent overlap; Glitch: includes misalignment, chromatic aberration, and tearing",
+      "must_specify": "Pixel blocks versus noise grains; whether it coarsens before sharpening"
+    }
+  ],
+  "matches": [
+    {
+      "id": "match_action",
+      "name": "Match on Action",
+      "looks": "An action ending the outgoing shot continues seamlessly at the start of the incoming shot (e.g., a cup begins falling in one shot and finishes landing on a counter in the next)"
+    },
+    {
+      "id": "match_graphic",
+      "name": "Graphic Match",
+      "looks": "Before and after the cut, similarly shaped objects occupy the same position in the frame (e.g., a circular cup rim cutting to a circular moon)"
+    },
+    {
+      "id": "match_direction",
+      "name": "Directional Continuity",
+      "looks": "The subject's direction of travel and left-right screen position remain consistent across the cut"
+    }
+  ],
+  "transition_rule": "Shot transition = how two consecutive shots connect at their junction. Write one sentence per junction: which two shots connect + transition name (from transitions) + the category's must_specify parameters + optional match relationship (from matches). Specify both the transition name and its concrete execution (e.g., \"Cross-dissolve: the outgoing and incoming frames overlap smoothly for ~0.5 s\"). Continuous morphing without an edit break (e.g., a circle continuously morphing into a logo) is not a transition and belongs in Cam (F6). Mechanical glitches at junctions (stray flash frames, black frames, residual frames) do not belong in Cut; they belong in Eng. Per-shot duration is not a transition; it is recorded in the \"Duration:\" block of [Shot k] and checked under Cam (F4 Shot Duration).",
+  "styles": [
+    {
+      "id": "3d_render",
+      "name": "3D Render",
+      "features": "Smooth curved surfaces; realistic or stylized shaded materials; light-and-shadow shading and cast shadows; perspective projection",
+      "vs": "Low Poly: polygon facets are not visibly exposed; Isometric 2.5D: isometric 3D scenes with realistic materials and lighting belong here; Outlined Cel Cartoon: 3D renders belong in Outlined Cel Cartoon only when shading consists of one or two hard-edged flat cel bands (toon shading)—3D scenes that merely add outlines while retaining smooth lighting or textures (e.g., SketchUp-style architectural models) still belong here. Glass/metal, clay/toy, felt, tilt-shift miniature materials and lens looks all belong here; live-action stop-motion using clay, felt, toys, or candy also belongs here"
+    },
+    {
+      "id": "low_poly",
+      "name": "Low Poly",
+      "features": "Triangular or polygonal facets clearly visible; flat single-tone shading per facet; crisp angular silhouettes",
+      "vs": "3D Render: whether individual polygon facets are immediately visible"
+    },
+    {
+      "id": "flat_vector",
+      "name": "Flat Vector",
+      "features": "Solid color fills and simple geometric forms; clean crisp color-block edges; characters and objects lack systematic contour outlines; may include soft gradients, glow, and subtle grain texture",
+      "vs": "Isometric 2.5D: lacks isometric projection; Paper Cutout & Silhouette: subjects have internal details and multiple colors without layered paper texture or inter-layer cast shadows; Halftone Pop Comic: lacks halftone dots and thick black comic ink outlines (halftone dots used solely as localized shadow texture without thick black outlines still belong here); Outlined Cel Cartoon: characters and objects lack systematic contour outlines (thin lines inside icons or charts do not count); Painterly / Impasto: color-block edges are crisp rather than formed by brushstrokes. 2D graphics centered on typography, frosted-glass UI cards (including soft shadows and perspective-tilted windows), or solid-fill charts (bar charts, area charts) also belong here, with subject matter differentiated by scene tags"
+    },
+    {
+      "id": "isometric_2_5d",
+      "name": "Isometric 2.5D",
+      "features": "Isometric projection where parallel lines do not converge and there is no perspective vanishing point; objects typically reveal a top face and two side faces; flat color fills or simple per-face shading",
+      "vs": "3D Render: isometric imagery with realistic materials and lighting belongs in 3D Render; isometric imagery rendered in pixel art belongs in Pixel Art"
+    },
+    {
+      "id": "line_animation",
+      "name": "Line Art & Line Drawing",
+      "features": "Constructed primarily from linework with almost no color fills; covers clean vector lines (growing strokes, single-line drawings, engineering blueprints) as well as hand-drawn pencil, pen, and brush sketches and traditional fine-line ink drawings (baimiao); clean background with clearly legible strokes",
+      "vs": "Outlined Cel Cartoon: interiors of contours have virtually no color fill (characters and objects with systematic outlines and filled color interiors belong in Outlined Cel Cartoon); Ink & Watercolor: imagery built purely from lines and minimal dry-brush hatching belongs here, whereas imagery whose main body is built from transparent watercolor/ink washes belongs in Ink & Watercolor. Line-dominant charts (function curves, line plots, tree branches, coordinate axes) and pure whiteboard line drawings all belong here, without splitting by line-weight uniformity"
+    },
+    {
+      "id": "cel_cartoon",
+      "name": "Outlined Cel Cartoon",
+      "features": "Characters and objects have systematic, clearly defined contour outlines; interiors are filled with color blocks (flat fill, or one to two hard-edged cel shading bands); does not rely on transparent watercolor bleeding or unlined thick impasto brushwork (may include textured hand-drawn brush edges or paper grain)",
+      "vs": "Flat Vector: whether characters and objects have systematic contour outlines—having outlines places it here (shadow bands are not required); Line Art & Line Drawing: whether contour interiors contain color fills; Ink & Watercolor: main body is formed by outlined color fills rather than transparent wash bleeding; Painterly / Impasto: relies on systematic closed outlines and fills rather than unlined thick brushwork; Halftone Pop Comic: whether halftone dot textures are present; 3D Render: 3D hard-edged toon-shaded cel work belongs here, whereas outlined 3D with smooth lighting belongs in 3D Render. Covers polished anime cel animation as well as 2D outlined-and-filled animation and picture-book cartoons with hand-drawn brush roughness or paper grain, without splitting out a separate hand-drawn category for subtle line boil"
+    },
+    {
+      "id": "ink_watercolor",
+      "name": "Ink & Watercolor",
+      "features": "Soft bleeding edges and pigment water blooms; translucent layered washes; negative space and Xuan-paper or watercolor-paper texture",
+      "vs": "Painterly / Impasto: transparent watery wash bleeding versus opaque thick-pigment brushstrokes; Line Art & Line Drawing and Outlined Cel Cartoon: even with pencil or ink underdrawing outlines, imagery whose main body is built from transparent water-based washes belongs here"
+    },
+    {
+      "id": "painterly",
+      "name": "Painterly / Impasto",
+      "features": "Surface covered by visible directional brushstrokes; opaque pigment with palpable texture and thickness; color-region edges are formed by brushstrokes rather than crisp vector edges or closed contour outlines",
+      "vs": "Ink & Watercolor: opaque thick-pigment brushwork versus transparent watery washes; Outlined Cel Cartoon: does not rely on systematic closed contour outlines filled with color; Flat Vector: color edges are formed by brushstrokes, whereas crisp geometric edges with only subtle grain or soft gradients belong in Flat Vector. Covers oil painting, heavy-body acrylic, oil pastel, and rich wax crayon rendering"
+    },
+    {
+      "id": "paper_cutout",
+      "name": "Paper Cutout & Silhouette",
+      "features": "Built from layered cut-out paper, cardstock, or flat color sheets (with inter-layer drop shadows or cut paper-edge texture), or featuring pure-black/monochrome silhouettes lacking internal detail (optionally with cut-out filigree showing the backdrop); layers preserve a flat sheet-like feel with crisp figure-ground separation",
+      "vs": "Flat Vector: exhibits layered paper texture and inter-layer shadows, or monochrome silhouettes without internal detail (multicolor unlined geometric blocks with internal detail and no paper texture/inter-layer shadows belong in Flat Vector). Covers paper-cut collage, silhouettes, shadow puppetry, magazine collage, and live-action stop-motion built from paper/cutout cutouts; stops short of stop-motion where 3D physical objects such as clay or candy placed on paper are the primary elements"
+    },
+    {
+      "id": "halftone_comic",
+      "name": "Halftone Pop Comic",
+      "features": "Halftone dot textures; thick black comic-ink outlines; high-saturation contrasting colors; optional comic panel borders and onomatopoeia",
+      "vs": "Flat Vector: presence of halftone dots and thick black comic outlines (localized halftone shadow texture without thick black outlines belongs in Flat Vector); Outlined Cel Cartoon: presence of halftone dot textures. Multi-panel comic layouts belong here"
+    },
+    {
+      "id": "retro_synthwave",
+      "name": "Retro Synthwave",
+      "features": "Glowing neon lines; purple, pink, and cyan gradients; perspective horizon grid and retro sunset; optional CRT scanlines",
+      "vs": "Priority rule: when the signature motifs are present (glowing neon lines + perspective horizon grid or retro sunset), classify here even if rendered in 3D"
+    },
+    {
+      "id": "pixel_art",
+      "name": "Pixel Art",
+      "features": "Distinct square pixel blocks clearly visible; limited color palette; no anti-aliasing",
+      "vs": "Distinct square pixel blocks without anti-aliasing"
+    }
+  ],
+  "style_rule": "Style = the visual rendering medium of the entire video (stop-motion is not a separate style category—classify by material appearance, while low-frame-rate stepped motion belongs in Cam Motion Quality). Each clip takes exactly one primary style, decided in the following 7-step order: (1) Imagery composed of visible square pixels -> Pixel Art (isometric pixel art also belongs in Pixel Art); (2) Complete synthwave motif set -> Retro Synthwave; (3) Volumetric 3D imagery with shaded materials and lighting -> Low Poly (visible polygon facets) or 3D Render (including isometric 3D scenes and live-action clay/toy stop-motion; excluding hard-edged toon-shaded 3D, which goes to Outlined Cel Cartoon, while outlined 3D with smooth lighting remains 3D Render); (4) Flat-shaded isometric projection -> Isometric 2.5D; (5) Among remaining 2D styles, first check specialized media/silhouette forms: halftone dots + thick black comic outlines + paneled high-contrast colors -> Halftone Pop Comic; layered cut-out paper/cutout sheets or pure-black/monochrome detail-free silhouettes (including shadow puppetry) -> Paper Cutout & Silhouette; (6) Next check painterly pigment texture: predominantly transparent washes, water blooms, and translucent color layering (even with pencil/ink underdrawing) -> Ink & Watercolor; opaque directional thick brushwork (oil, acrylic, oil pastel) filling regions without closed contour lines -> Painterly / Impasto; (7) Finally distinguish remaining 2D graphics by contour outlines and fills: built almost solely from linework with virtually no color fills (including vector line art, function-curve charts, and hand-drawn sketches/baimiao) -> Line Art & Line Drawing; characters and objects with systematic contour outlines and filled color interiors (including crisp cel animation and textured hand-drawn outlined cartoons) -> Outlined Cel Cartoon; lacking systematic contour outlines and built from clean geometric color blocks (including UI, typography, and solid-fill charts) -> Flat Vector.",
+  "fx": [
+    {
+      "id": "particles",
+      "name": "Particles",
+      "includes": "Semantically generic glowing motes, sparks, specks, stardust, glitter",
+      "excludes": "Rain and snow belong in Weather; sparks bursting from an explosion belong in Explosion; particles formed from a disintegrating object belong in Dissipation & Dissolve; light streaks trailing a moving object belong in Motion Trail"
+    },
+    {
+      "id": "fire",
+      "name": "Fire",
+      "includes": "Flames, burning, fireballs, walls of fire",
+      "excludes": "Instantaneous fireball flash during an explosion belongs in Explosion"
+    },
+    {
+      "id": "smoke",
+      "name": "Smoke & Mist",
+      "includes": "Smoke, steam, fog/mist, dust clouds",
+      "excludes": "Smoke generated by an explosion is classified with Explosion"
+    },
+    {
+      "id": "explosion",
+      "name": "Explosion",
+      "includes": "Sudden outward blast events together with their flash, fire, debris burst, and smoke",
+      "excludes": "A pure shockwave ring causing distortion without an outward blast belongs in Distortion & Shockwave"
+    },
+    {
+      "id": "electric",
+      "name": "Electricity & Lightning",
+      "includes": "Electric arcs, lightning bolts, electrical currents: jagged, branching bright lines",
+      "excludes": "Softly glowing energy fields or auras belong in Energy & Magic"
+    },
+    {
+      "id": "energy_magic",
+      "name": "Energy & Magic",
+      "includes": "Energy fields, shields, magic auras, arcane sigils/circles, teleportation beams: softly glowing fields, rings, or runes",
+      "excludes": "Jagged branching bright lines belong in Electricity & Lightning"
+    },
+    {
+      "id": "optical",
+      "name": "Optical Effects",
+      "includes": "Bloom/glow, lens flare, light leaks, light sweeps, volumetric god rays, light flashes: optical phenomena simulating light and camera lenses",
+      "excludes": "Glowing fields representing energy entities belong in Energy & Magic"
+    },
+    {
+      "id": "weather",
+      "name": "Weather",
+      "includes": "Rain, snow, blowing sand/dust storms, hail: environment-wide precipitation or windblown particulates",
+      "excludes": "Fog/mist belongs in Smoke & Mist; lightning belongs in Electricity & Lightning"
+    },
+    {
+      "id": "fluid",
+      "name": "Liquid & Fluid",
+      "includes": "Splashing, pouring, flowing liquids, water spray, liquid-surface ripples",
+      "excludes": "Ripple-like warping of the image frame itself belongs in Distortion & Shockwave"
+    },
+    {
+      "id": "trail",
+      "name": "Motion Trail",
+      "includes": "Speed lines, light trails, motion afterimages, comet tails: trails left behind a moving object",
+      "excludes": "Glowing motes not following a moving object belong in Particles"
+    },
+    {
+      "id": "distortion",
+      "name": "Distortion & Shockwave",
+      "includes": "Ripple distortion, heat haze, spatial warping, shockwave rings: effects that deform the underlying image",
+      "excludes": "Events with an outward blast belong in Explosion; ripples on an actual liquid surface belong in Liquid & Fluid"
+    },
+    {
+      "id": "dissolve",
+      "name": "Dissipation & Dissolve",
+      "includes": "Objects disintegrating into particles or smoke, coalescing from particles, burning/dissolving edges",
+      "excludes": "Shattering into fixed-shape rigid fragments that fly apart belongs in Cam (F6), not VFX"
+    },
+    {
+      "id": "hologram",
+      "name": "Hologram & Scanline",
+      "includes": "Holographic projections, sweeping scanlines, HUD flicker, in-shot glitch jitter",
+      "excludes": "Glitch transitions between shots belong in Cut transitions"
+    }
+  ],
+  "fx_rule": "Visual effects (VFX) = amorphous effects without a fixed rigid shape, rendered via simulation or compositing. Classify by what phenomenon is depicted on screen rather than the rendering technique used (snow is Weather, not Particles). Components of a single event stay grouped under that event rather than split apart (sparks and smoke inside an explosion belong in Explosion). Two independent effects co-occurring in the same shot are tagged separately. Motion of rigid fixed-shape physical objects (even floating, swirling, or shattering into rigid shards) belongs in Cam (F6); static liquid surfaces, skies, or scenery themselves belong in Cam; transitions belong in Cut—none of these count as VFX.",
+  "scenes": [
+    {
+      "id": "product_showcase",
+      "name": "Product Showcase",
+      "note": "Showcases and advertisements centered on a single product or product lineup"
+    },
+    {
+      "id": "ui_demo",
+      "name": "UI & App Demo",
+      "note": "Motion demos of mobile, web, or desktop software interfaces"
+    },
+    {
+      "id": "brand_typography",
+      "name": "Brand Logo & Kinetic Typography",
+      "note": "Logo reveals, title sequences, kinetic typography"
+    },
+    {
+      "id": "data_viz",
+      "name": "Data Visualization & Infographic",
+      "note": "Animated growth and transitions of charts, numeric readouts, and infographics"
+    },
+    {
+      "id": "explainer",
+      "name": "Concept Explainer",
+      "note": "Demonstrations and breakdowns of mechanical, engineering, scientific, or medical principles"
+    },
+    {
+      "id": "map_geo",
+      "name": "Map & Geography",
+      "note": "Globes, maps, routes, and regional highlights"
+    },
+    {
+      "id": "architecture",
+      "name": "Architecture & Interior Space",
+      "note": "Building exteriors, interiors, urban environments, and spatial walkthroughs"
+    },
+    {
+      "id": "nature",
+      "name": "Nature & Environment",
+      "note": "Landscapes, flora and fauna, and natural phenomena"
+    },
+    {
+      "id": "character_story",
+      "name": "Character & Narrative Short",
+      "note": "Character- or plot-driven shorts, including gaming and sci-fi themes"
+    },
+    {
+      "id": "abstract_music",
+      "name": "Abstract & Music Visualization",
+      "note": "Abstract graphics and rhythm-reactive visuals"
+    }
+  ],
+  "scene_rule": "Scene = primary purpose or subject domain of the video; each clip receives one primary tag. Videos whose purpose is explaining a principle belong in Concept Explainer, even when depicting natural phenomena or machinery. Used solely for sampling diversity control and disaggregated reporting; excluded from scoring."
+}
