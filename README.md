@@ -54,7 +54,7 @@ Coding agents can now write executable Canvas, SVG, Three.js, Manim, or Blender 
 
 ### Three Aligned Diagnostic Tiers
 
-- **T0 — Prompt-Guided Recreation**: Replicate the reference clip with `reference.mp4`, `spec.json`, and a shot-by-shot textual script (`prompt.txt`).
+- **T0 — Prompt-Guided Recreation**: Replicate the reference clip with `reference.mp4`, `spec.json`, and a shot-by-shot textual prompt (`prompt.txt`).
 - **T1 — Pure-Video Recreation**: Replicate the identical clip **without `prompt.txt`**, isolating native video-to-code visual parsing and motion modeling.
 - **T2 — Controlled Theme Adaptation**: Preserve the reference clip's camera choreography, transitions, timing, and VFX while replacing visual theme, entities, and copy according to `remix_spec.json`, two visual anchors (`anchor_01.png`, `anchor_02.png`), and optional structured assets (31 clips).
 
@@ -95,13 +95,18 @@ All scores are on a **0–100** scale across **411 tasks** (137 clips × 3 tiers
 
 ## 🔍 Key Diagnostic Findings
 
-1. **Universal Ceilings in VFX & Strict Reliability**: Even the strongest frontier agent reaches only **59.1** under dimension-level strict scoring, while **VFX** is the hardest checklist dimension for every evaluated system and **Visual Craft** continues to constrain proprietary leaders.
+1. **Universal Ceilings in VFX & Strict Reliability**: Even the strongest frontier agent reaches only **59.1** under dimension-level strict scoring and passes every check simultaneously on just **20.9%** of tasks (while four open-weight agents pass **0.0%**). Across continuous scoring, **VFX** remains the hardest checklist dimension for every evaluated system (verified under atomic single-condition decomposition), while **Visual Craft** constrains proprietary leaders.
 2. **Heavy Open-Weight Reliance on Text Guidance**: Removing shot-by-shot text prompts in **T1** causes sharp drops across all open-weight models (`−11.9` to `−26.7` points). In **T2**, open-weight models follow explicit textual replacement rules well yet remain weak on visual alignment, safe-zone layout, and continuous motion from frames.
-3. **Inspection & 3D Library Choice Are Not the Bottleneck — Visual Self-Repair & Craft Are**: Auditing all **2,772 verified runs** shows open-weight agents inspect rendered frames on **99.5%–100%** of runs and actively invoke 3D engines (Three.js / Blender) on 3D styles, yet still retain **28%–87%** render flaws, layout clipping, or static slideshows because they struggle to translate visual defects into targeted code fixes and continuous spatiotemporal motion.
+3. **Inspection & 3D Library Choice Are Not the Bottleneck — Visual Self-Repair & Craft Are**: Auditing all **2,772 verified runs** shows open-weight agents inspect rendered frames on **99.5%–100%** of runs and actively invoke 3D engines (Three.js / Blender) on 3D styles, yet still retain **28%–87%** render flaws, layout clipping, or static slideshows. Deterministically replaying 42 open-weight trajectories from their first playable render confirms that post-render revisions clear only **19.1%** of initial major engineering defects, leaving spatial clipping, render flaws, and pseudo-animation largely unresolved.
 
 <div align="center">
   <img src="assets/fig6_gap_anatomy.png" width="96%" alt="Anatomy of the Open-Closed Gap" />
   <p><sub><b>Figure 5:</b> Anatomy of the open–closed gap across 2,772 verified runs — self-inspection cycles vs. dominant residual defects (left) and static-to-dynamic / rules-vs-visual pass rates (right).</sub></p>
+</div>
+
+<div align="center">
+  <img src="assets/fig_qualitative.png" width="96%" alt="Qualitative Cross-Model Output Comparisons on T2" />
+  <p><sub><b>Figure 6:</b> Qualitative cross-model output comparisons on controlled theme adaptation (<b>T2</b>) across 3D Render (<i>Cosmetics Showcase → Verdant Botanicals</i>) and Cel Cartoon (<i>Mars Rover Control → Deep-Sea Six-Legged Crawler</i>), contrasting proprietary craft against persistent open-weight shading, geometry, and layout defects.</sub></p>
 </div>
 
 ---
